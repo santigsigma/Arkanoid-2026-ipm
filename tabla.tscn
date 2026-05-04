@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://qk30xmthj2u2"]
+
+[ext_resource type="Script" uid="uid://xiwg2vw2ld60" path="res://node_2d.gd" id="1_0nvfx"]
+[ext_resource type="Texture2D" uid="uid://c61r1ryrlsslo" path="res://PlataformaEntera.png" id="2_1qh81"]
+[ext_resource type="AudioStreamOggVorbis" uid="uid://b3nc8uu8dwefu" path="res://carga.ogg" id="3_sfx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0nvfx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_carga"]
+size = Vector2(100, 35)
+
+[node name="Node2D" type="CharacterBody2D" unique_id=972485166]
+script = ExtResource("1_0nvfx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=634063581]
+scale = Vector2(3, 3)
+texture = ExtResource("2_1qh81")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1516775291]
+shape = SubResource("CapsuleShape2D_0nvfx")
+
+[node name="HitboxCarga" type="Area2D" parent="."]
+position = Vector2(0, -5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxCarga"]
+shape = SubResource("RectangleShape2D_carga")
+disabled = true
+
+[node name="SfxCarga" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_sfx")
+volume_db = -3.0

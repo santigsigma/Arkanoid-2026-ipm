@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dkusybyd4ou2a"]
+
+[ext_resource type="PackedScene" uid="uid://qk30xmthj2u2" path="res://tabla.tscn" id="1_tabla"]
+[ext_resource type="PackedScene" uid="uid://17dtjlea4hl3" path="res://pelota.tscn" id="2_pelota"]
+[ext_resource type="AudioStreamOggVorbis" uid="uid://cnsrhget144ic" path="res://juego.ogg" id="4_musica"]
+[ext_resource type="AudioStreamOggVorbis" uid="uid://ddl0cxj206tsh" path="res://menu.ogg" id="5_menu"]
+[ext_resource type="Script" path="res://nivel_1.gd" id="6_script"]
+
+[sub_resource type="RectangleShape2D" id="pared_v"]
+size = Vector2(20, 500)
+
+[sub_resource type="RectangleShape2D" id="techo_h"]
+size = Vector2(660, 20)
+
+[node name="Nivel1" type="Node2D"]
+script = ExtResource("6_script")
+
+[node name="ParedIzq" type="StaticBody2D" parent="."]
+position = Vector2(-10, 240)
+
+[node name="ColIzq" type="CollisionShape2D" parent="ParedIzq"]
+shape = SubResource("pared_v")
+
+[node name="ParedDer" type="StaticBody2D" parent="."]
+position = Vector2(650, 240)
+
+[node name="ColDer" type="CollisionShape2D" parent="ParedDer"]
+shape = SubResource("pared_v")
+
+[node name="Techo" type="StaticBody2D" parent="."]
+position = Vector2(320, -10)
+
+[node name="ColTecho" type="CollisionShape2D" parent="Techo"]
+shape = SubResource("techo_h")
+
+[node name="Tabla" parent="." instance=ExtResource("1_tabla")]
+position = Vector2(320, 450)
+
+[node name="Pelota" parent="." instance=ExtResource("2_pelota")]
+position = Vector2(320, 425)
+
+[node name="Bloques" type="Node2D" parent="."]
+
+[node name="MusicaJuego" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_musica")
+volume_db = -10.0
+autoplay = true
+
+[node name="MusicaMenu" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_menu")

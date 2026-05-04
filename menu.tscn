@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menu.gd" id="1_s"]
+[ext_resource type="AudioStreamOggVorbis" uid="uid://ddl0cxj206tsh" path="res://menu.ogg" id="2_m"]
+
+[node name="Menu" type="Node2D"]
+script = ExtResource("1_s")
+
+[node name="Musica" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_m")
+autoplay = true
